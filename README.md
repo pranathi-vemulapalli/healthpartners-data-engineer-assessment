@@ -1,4 +1,47 @@
 
+# CMS Hospital Data Pipeline
+
+## Project Overview
+
+This Python project retrieves and processes hospital-related datasets from the CMS Provider Data API.
+
+The pipeline downloads CSV files concurrently, standardizes column names to snake_case, and uses dataset metadata to avoid downloading unchanged files.
+
+## Key Features
+
+- Retrieves hospital-related datasets from the CMS API
+- Downloads CSV files in parallel
+- Converts column names to snake_case
+- Processes large datasets in chunks
+- Tracks successful processing using JSON metadata
+- Skips unchanged datasets
+- Automatically retries missing datasets on subsequent runs
+- Includes logging and error handling
+- Supports daily scheduling on Windows and Linux
+
+## Requirements
+
+- Python 3.12
+- requests
+- pandas
+
+## Installation
+
+Install the required packages:
+
+    python -m pip install -r requirements.txt
+
+## Running the Pipeline
+
+Run the following command:
+
+    python main.py
+
+## Running the Failure Test
+
+    python test_failure.py
+
+
 ## Daily Scheduling
 
 The pipeline is designed to run once daily.
